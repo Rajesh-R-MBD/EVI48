@@ -1,0 +1,1321 @@
+- id: CR-01
+  set: CR
+  title: Vehicle application
+  text: Suit L5 passenger and cargo e-3Ws with a 48 V lithium-ion battery and a GVW up to 720 kg.
+  verify:
+  - Review
+  status: draft
+  version: '0.3'
+  source: '[Reference class](https://www.91trucks.com/three-wheelers/mahindra/treo): 48 V, 720 kg GVW'
+- id: CR-02
+  set: CR
+  title: Motor class
+  text: Drive a 3-phase PMSM delivering up to 42 Nm and 8 kW peak, with Hall-sensor position feedback.
+  verify:
+  - MIL
+  - Bench
+  status: draft
+  version: '0.3'
+  source: '[Class benchmark](https://mahindralastmilemobility.com/treoxtra): 8 kW, 42 Nm'
+- id: CR-03
+  set: CR
+  title: Calibratable platform
+  text: Make motor parameters, limits and maps calibratable so one hardware fits several motors and vehicles.
+  verify:
+  - Review
+  - Bench
+  status: draft
+  version: '0.3'
+  source: OEM variants on one platform
+- id: CR-04
+  set: CR
+  title: Drive features
+  text: Support Forward/Neutral/Reverse, Economy and Boost modes, and hill-hold assist as commanded by the VCU.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: 'Class features: [FNR, Economy, Boost](https://tractorkarvan.com/commercial-vehicle/variant/mahindra/e-rickshaw/treo-hrt);
+    [hill hold](https://mahindralastmilemobility.com/treoxtra)'
+- id: CR-05
+  set: CR
+  title: Regeneration
+  text: Provide regenerative braking on throttle release and on brake request, within the battery's charge limits.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: Range and brake wear
+- id: CR-06
+  set: CR
+  title: Vehicle network
+  text: Communicate with VCU, BMS, cluster and telematics over CAN 2.0B at 500 kbit/s, using a jointly agreed DBC.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: OEM E/E architecture
+- id: CR-07
+  set: CR
+  title: Workshop diagnostics
+  text: Let workshops read and clear faults, read live data and identify software versions with a standard UDS tester.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: After-sales service
+- id: CR-08
+  set: CR
+  title: Software update
+  text: Allow software updates over CAN in the workshop, and be prepared for over-the-air updates through telematics.
+  verify:
+  - HIL-lite
+  - Review
+  status: draft
+  version: '0.3'
+  source: Field fixes without part replacement
+- id: CR-09
+  set: CR
+  title: Indian operating conditions
+  text: 'Work in Indian climate and roads: -20 to +60 °C ambient, dust, monsoon water and rough-road vibration.'
+  verify:
+  - Analysis
+  - Bench
+  status: draft
+  version: '0.3'
+  source: Usage profile
+- id: CR-10
+  set: CR
+  title: Durability
+  text: Support the vehicle warranty of 5 years or 120,000 km without loss of function.
+  verify:
+  - Analysis
+  status: draft
+  version: '0.3'
+  source: '[Class warranty](https://mahindralastmilemobility.com/treoxtra): 5 years or 120,000 km'
+- id: CR-11
+  set: CR
+  title: Efficiency
+  text: Reach at least 95% controller efficiency at typical operating points.
+  verify:
+  - Bench
+  - Analysis
+  status: draft
+  version: '0.3'
+  source: '[Tier-1 benchmark](https://www.hella.com/microsite-electronics/en/Products/Motor-Controllers-2-3-Wheeler-4861/):
+    efficiency above 95%'
+- id: CR-12
+  set: CR
+  title: Safe behaviour
+  text: Never cause unintended movement or unexpected braking through an inverter fault; apply ISO 26262 as agreed in the
+    development interface agreement.
+  verify:
+  - Analysis
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: OEM safety policy
+- id: CR-13
+  set: CR
+  title: Acoustic comfort
+  text: Keep inverter switching noise inaudible in the passenger cabin in normal driving.
+  verify:
+  - Bench
+  status: draft
+  version: '0.3'
+  source: Passenger comfort
+- id: CR-14
+  set: CR
+  title: Cost and localisation
+  text: Meet the OEM target cost (to be agreed) and allow manufacturing in India for incentive localisation rules.
+  verify:
+  - Review
+  status: draft
+  version: '0.3'
+  source: '[PMP already requires domestic assembly of traction motor controllers for e-trucks](https://www.energetica-india.net/news/mhi-tightens-localisation-norms-for-n2-n3-e-trucks-under-pm-e-drive)'
+- id: CR-15
+  set: CR
+  title: Field data
+  text: Log fault and usage data (temperatures, peak currents, operating hours) for warranty analysis.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: Warranty cost control
+- id: CR-16
+  set: CR
+  title: Ready to drive
+  text: Be ready to drive within 1 s of key-on.
+  verify:
+  - PIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: Driver experience
+- id: VR-01
+  set: VR
+  title: Top speed
+  text: Reach 55 km/h at GVW on a level road in Boost mode.
+  verify:
+  - MIL
+  status: draft
+  version: '0.3'
+  source: '[Class benchmark](https://mahindralastmilemobility.com/treoxtra): 55 km/h'
+  traces:
+  - CR-01
+  - CR-02
+- id: VR-02
+  set: VR
+  title: Hill start
+  text: Start and climb a 15% grade at GVW.
+  verify:
+  - MIL
+  status: draft
+  version: '0.3'
+  source: Above the [class figure of 12.7%](https://tractorkarvan.com/commercial-vehicle/variant/mahindra/e-rickshaw/treo-hrt)
+  traces:
+  - CR-01
+  - CR-02
+- id: VR-03
+  set: VR
+  title: Acceleration
+  text: Accelerate from 0 to 30 km/h in 6 s or less at GVW on a level road.
+  verify:
+  - MIL
+  status: draft
+  version: '0.3'
+  source: Traffic flow; the derivation gives 5.4 s
+  traces:
+  - CR-02
+- id: VR-04
+  set: VR
+  title: Sustained cruise
+  text: Sustain 55 km/h on a level road at GVW for at least 30 minutes without derating.
+  verify:
+  - MIL
+  - Analysis
+  status: draft
+  version: '0.3'
+  source: Highway stretches between towns
+  traces:
+  - CR-09
+- id: VR-05
+  set: VR
+  title: Reverse speed
+  text: Limit reverse speed to 10 km/h.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: Manoeuvring safety
+  traces:
+  - CR-04
+- id: VR-06
+  set: VR
+  title: Hill hold
+  text: Hold the vehicle on grades up to 15% for at least 5 s after brake release, with roll-back of 0.2 m or less.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: Hill-hold assist feature
+  traces:
+  - CR-04
+- id: VR-07
+  set: VR
+  title: Regenerative deceleration
+  text: Provide calibratable regenerative deceleration up to 1.0 m/s² on throttle release and 1.5 m/s² on brake, within battery
+    limits.
+  verify:
+  - MIL
+  status: draft
+  version: '0.3'
+  source: Energy recovery
+  traces:
+  - CR-05
+- id: VR-08
+  set: VR
+  title: Economy mode
+  text: In Economy mode, cap speed at 45 km/h and power at 5.5 kW (both calibratable).
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: Range extension
+  traces:
+  - CR-04
+- id: VR-09
+  set: VR
+  title: No movement while charging
+  text: Prevent movement by the vehicle's own propulsion while the charging connector is connected.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: '[UN R136 para 5.3](https://eur-lex.europa.eu/eli/reg/2019/1120/oj/eng)'
+  traces:
+  - RG-01
+  - RG-02
+  - RG-13
+- id: VR-10
+  set: VR
+  title: Reverse interlock
+  text: Prevent reverse from engaging while the vehicle moves forward.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: '[UN R136 para 5.3.1.4](https://eur-lex.europa.eu/eli/reg/2019/1120/oj/eng)'
+  traces:
+  - RG-01
+  - RG-02
+  - RG-13
+- id: RG-01
+  set: RG
+  title: AIS-156
+  text: The vehicle's electric power train complies with AIS-156; the inverter supports the OEM's compliance.
+  verify:
+  - Review
+  status: draft
+  version: '0.3'
+  source: '[AIS-156](https://emobility.araiindia.com/wp-content/uploads/2022/04/AIS-156.pdf): L-category electric power train,
+    based on UN R136'
+- id: RG-02
+  set: RG
+  title: UN R136 functional safety
+  text: 'Support R136 para 5.3: active-driving-possible indication, charging interlock, drive-direction indication, reverse
+    interlock.'
+  verify:
+  - Review
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: '[UN R136](https://eur-lex.europa.eu/eli/reg/2019/1120/oj/eng) for export markets'
+- id: RG-03
+  set: RG
+  title: Stay below 60 V
+  text: 'Keep the traction circuit working voltage at or below 60 V DC: not high voltage under R136, voltage class A under
+    ISO 6469-3.'
+  verify:
+  - Analysis
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: '[R136 para 2.20](https://eur-lex.europa.eu/eli/reg/2019/1120/oj/eng); [ISO 6469-3 classes](https://blog.ansi.org/ansi/iso-6469-3-2021-safety-for-electric-road-vehicles/)'
+- id: RG-04
+  set: RG
+  title: EMC
+  text: Support the vehicle's AIS-004 Part 3 EMC approval, and test the inverter as an electronic sub-assembly to the OEM's
+    EMC plan.
+  verify:
+  - Bench
+  status: draft
+  version: '0.3'
+  source: '[AIS-004 Part 3](https://law.resource.org/pub/in/bis/ais/arai.in.ais.004-3.2013.pdf) covers L, M, N and T categories'
+- id: RG-05
+  set: RG
+  title: IS 18073
+  text: Allow the motor-and-controller combination to be tested to IS 18073:2023.
+  verify:
+  - Review
+  status: draft
+  version: '0.3'
+  source: '[BIS compendium](https://www.services.bis.gov.in/tmp/compendium_2025-06-02-05-37-01.pdf): traction motors with
+    controllers; safety, performance, EMC, durability'
+- id: RG-06
+  set: RG
+  title: Power measurement
+  text: Declare net power and 30-minute power as measured under IS 17191 (Part 3).
+  verify:
+  - Bench
+  status: draft
+  version: '0.3'
+  source: '[BIS compendium](https://www.services.bis.gov.in/tmp/compendium_2025-06-02-05-37-01.pdf)'
+- id: RG-07
+  set: RG
+  title: Type approval data
+  text: Provide the data the OEM needs for type approval of L2 to L5 electric power train vehicles (AIS-177).
+  verify:
+  - Review
+  status: draft
+  version: '0.3'
+  source: '[MoRTH AIS list](https://morth.gov.in/hi/ais?page=2)'
+- id: RG-08
+  set: RG
+  title: Ingress protection
+  text: Rate ingress protection to IS/IEC 60529 (IP code).
+  verify:
+  - Bench
+  status: draft
+  version: '0.3'
+  source: '[IS/IEC 60529](https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/MzA2MDY=)'
+- id: RG-09
+  set: RG
+  title: 48 V supply tests
+  text: Use ISO 21780 voltage ranges and slow-transient tests as the reference for the 48 V supply interface.
+  verify:
+  - Bench
+  status: draft
+  version: '0.3'
+  source: '[ISO 21780:2020](https://committee.iso.org/standard/71607.html?browse=ics)'
+- id: RG-10
+  set: RG
+  title: Functional safety
+  text: Develop to ISO 26262:2018 as agreed with the OEM; use Part 12 (MSIL) for the e-2W variant.
+  verify:
+  - Review
+  - Analysis
+  status: draft
+  version: '0.3'
+  source: '[ISO 26262 scope and Part 12](https://www.embitel.com/?p=5710)'
+- id: RG-11
+  set: RG
+  title: Acoustic vehicle alert
+  text: Provide motor speed and direction for an acoustic vehicle alerting system (AVAS), as covered by draft rules for electrified
+    L-category vehicles.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  source: '[Draft AIS-202](https://morth.gov.in/sites/default/files/ASI/2_Draft_AIS-202_DF.pdf)'
+- id: RG-12
+  set: RG
+  title: Cybersecurity and updates
+  text: Confirm with the OEM which cybersecurity and software-update rules apply to L5 vehicles (open item).
+  verify:
+  - Review
+  status: draft
+  version: '0.3'
+  source: Open question
+- id: RG-13
+  set: RG
+  title: IS 18590
+  text: Support the OEM's compliance with IS 18590:2024 for L-category electric power trains.
+  verify:
+  - Review
+  status: draft
+  version: '0.3'
+  source: '[BIS standards list](https://services.bis.gov.in/php/BIS_2.0/bisconnect/pow_new/Pow/download_pow_pdf_dept_commtt/67/339)'
+- id: PT-01
+  set: PT
+  title: Peak torque
+  text: Deliver 42 Nm motor torque from 0 to about 1,800 rpm for 30 s at a DC voltage of 44 V or more.
+  verify:
+  - MIL
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-02
+  - VR-02
+  - VR-03
+- id: PT-02
+  set: PT
+  title: Peak power
+  text: Deliver 8 kW mechanical power from about 1,800 to 5,000 rpm for 30 s at 44 V or more.
+  verify:
+  - MIL
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-02
+  - VR-03
+- id: PT-03
+  set: PT
+  title: Continuous power
+  text: Deliver 4.5 kW continuously (30-minute power per IS 17191 Part 3) at about 5,200 rpm and 45 °C ambient.
+  verify:
+  - MIL
+  - Analysis
+  status: draft
+  version: '0.3'
+  traces:
+  - VR-04
+  - RG-05
+  - RG-06
+- id: PT-04
+  set: PT
+  title: Maximum speed
+  text: Control the motor up to 6,000 rpm using field weakening.
+  verify:
+  - MIL
+  status: draft
+  version: '0.3'
+  traces:
+  - VR-01
+- id: PT-05
+  set: PT
+  title: Phase current
+  text: Supply 300 A peak phase current for 30 s and 150 A rms continuously (to be confirmed with the customer's motor data).
+  verify:
+  - Analysis
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-02
+  - VR-04
+- id: PT-06
+  set: PT
+  title: DC-link current
+  text: Draw up to 240 A from the DC link when motoring at 39 V; limit regeneration current to the BMS-reported limit.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-05
+  - VR-07
+- id: PT-07
+  set: PT
+  title: Torque accuracy
+  text: Keep steady-state torque error within ±5% of the request or ±1 Nm, whichever is larger.
+  verify:
+  - MIL
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-02
+- id: PT-08
+  set: PT
+  title: Torque response
+  text: Keep the torque rise time (10 to 90%) at 10 ms or less for steps inside the envelope.
+  verify:
+  - MIL
+  - PIL
+  status: draft
+  version: '0.3'
+  traces:
+  - VR-03
+- id: PT-09
+  set: PT
+  title: Efficiency
+  text: Reach at least 97% inverter efficiency at the continuous operating point and 95% at 25% load.
+  verify:
+  - Bench
+  - Analysis
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-11
+- id: PT-10
+  set: PT
+  title: Switching frequency
+  text: Switch at 16 kHz or higher in normal operation.
+  verify:
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-13
+- id: PT-11
+  set: PT
+  title: Zero-speed hold
+  text: Hold zero speed against at least 31 Nm for 5 s; in speed mode, keep steady-state error within ±30 rpm.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - VR-06
+- id: PT-12
+  set: PT
+  title: Regenerative torque
+  text: Provide up to 30 Nm regenerative torque, limited by the BMS charge-current limit and the DC voltage.
+  verify:
+  - MIL
+  status: draft
+  version: '0.3'
+  traces:
+  - VR-07
+- id: PT-13
+  set: PT
+  title: Start-up time
+  text: Reach Standby within 300 ms of wake-up, and Run within 100 ms of all enable conditions being met.
+  verify:
+  - PIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-16
+- id: PT-14
+  set: PT
+  title: Voltage operating range
+  text: Give full performance from 44 to 58 V, derate linearly from 44 down to 39 V, and disable torque below 36 V or above
+    60 V.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-01
+  - RG-03
+- id: FR-01
+  set: FR
+  title: Operating modes
+  text: Implement the modes Off, Init, Standby, Ready, Run, Derated, LimpHome, Fault and Shutdown with a defined transition
+    table, and report the mode on CAN.
+  verify:
+  - MIL
+  - SIL
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-07
+  - CR-12
+- id: FR-02
+  set: FR
+  title: Torque enable
+  text: Produce torque only in Run, which requires the VCU's active-driving-possible flag, BMS ready, DC voltage in range,
+    no severe fault and no charger connected.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-12
+  - RG-02
+  - VR-09
+- id: FR-03
+  set: FR
+  title: Torque control
+  text: 'Follow the VCU torque request within the available envelope: the minimum of motor capability, thermal, voltage and
+    BMS limits.'
+  verify:
+  - MIL
+  - SIL
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-02
+  - PT-01
+  - PT-02
+- id: FR-04
+  set: FR
+  title: Drive direction
+  text: Apply Forward, Neutral and Reverse from the VCU; give zero torque in Neutral.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-04
+- id: FR-05
+  set: FR
+  title: Reverse interlock
+  text: Reject reverse requests while forward speed exceeds 3 km/h (about 280 rpm), and limit reverse to 10 km/h (about 940
+    rpm).
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - RG-02
+  - VR-05
+  - VR-10
+- id: FR-06
+  set: FR
+  title: Drive modes
+  text: Apply Economy and Boost limits for speed, power and torque ramps from a calibratable table.
+  verify:
+  - MIL
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-04
+  - VR-08
+- id: FR-07
+  set: FR
+  title: Speed limiter
+  text: Limit motor speed to the active mode's limit by reducing torque, with overshoot of 2 km/h or less.
+  verify:
+  - MIL
+  status: draft
+  version: '0.3'
+  traces:
+  - VR-01
+  - VR-05
+  - VR-08
+- id: FR-08
+  set: FR
+  title: Regeneration
+  text: Execute negative torque requests within the BMS charge-current limit and a DC-voltage ceiling of 58 V.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-05
+  - VR-07
+  - PT-12
+- id: FR-09
+  set: FR
+  title: Hill hold
+  text: On VCU request, hold zero speed for up to 5 s, then hand over smoothly to the torque request.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-04
+  - VR-06
+  - PT-11
+- id: FR-10
+  set: FR
+  title: MTPA
+  text: Below base speed, take d/q current references from a calibratable maximum-torque-per-ampere table.
+  verify:
+  - MIL
+  status: draft
+  version: '0.3'
+  traces:
+  - PT-01
+  - CR-11
+- id: FR-11
+  set: FR
+  title: Field weakening
+  text: Above base speed, keep current control up to 6,000 rpm using voltage-feedback field weakening.
+  verify:
+  - MIL
+  - SIL
+  status: draft
+  version: '0.3'
+  traces:
+  - PT-04
+- id: FR-12
+  set: FR
+  title: Thermal derating
+  text: Derate torque from MOSFET, motor-winding and DC-link capacitor temperatures using calibratable curves, and flag derating
+    on CAN.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-09
+  - PT-03
+- id: FR-13
+  set: FR
+  title: Voltage derating
+  text: Derate power linearly from 44 V down to 39 V, disable torque below 36 V, and limit regeneration above 56 V.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - PT-14
+  - RG-03
+- id: FR-14
+  set: FR
+  title: Protections
+  text: Detect and react to overcurrent, DC over- and undervoltage, overspeed, overtemperature, phase loss and short circuit
+    per the fault-reaction matrix.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-12
+- id: FR-15
+  set: FR
+  title: Sensor monitoring
+  text: Monitor current, DC-voltage, temperature and position sensors for range and plausibility, and react per the fault-reaction
+    matrix.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-12
+- id: FR-16
+  set: FR
+  title: Safe-state selection
+  text: Select freewheeling below the uncontrolled-generator speed and active short circuit above it.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-12
+  - RG-03
+- id: FR-17
+  set: FR
+  title: Limp-home
+  text: On degradable faults, continue with torque of 50% or less and speed of 25 km/h or less, and report limp-home on CAN.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-04
+  - CR-12
+- id: FR-18
+  set: FR
+  title: CAN interface
+  text: Receive VCU commands and BMS limits, and transmit status, feedback and fault messages per the DBC at the defined cycle
+    times.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-06
+- id: FR-19
+  set: FR
+  title: Command validation
+  text: Check alive counter, CRC and range on safety-relevant commands; after 3 missed cycles, ramp torque to zero and set
+    a DTC.
+  verify:
+  - SIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-06
+  - CR-12
+- id: FR-20
+  set: FR
+  title: UDS services
+  text: Support UDS services 0x10, 0x11, 0x14, 0x19, 0x22, 0x27, 0x28, 0x2E, 0x31, 0x3E and 0x85 over ISO-TP.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-07
+- id: FR-21
+  set: FR
+  title: DTC handling
+  text: Store DTCs with ISO 14229 status bits, debouncing, freeze frames and aging in non-volatile memory.
+  verify:
+  - SIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-07
+  - CR-15
+- id: FR-22
+  set: FR
+  title: Usage logging
+  text: Log operating hours, energy throughput, peak currents and temperature histograms for warranty analysis.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-10
+  - CR-15
+- id: FR-23
+  set: FR
+  title: Reprogramming
+  text: Support flash reprogramming over UDS (0x34, 0x36, 0x37) with an image integrity and authenticity check.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-08
+- id: FR-24
+  set: FR
+  title: Calibration access
+  text: Expose calibration parameters over XCP on CAN in development builds, and disable this access in production builds.
+  verify:
+  - HIL-lite
+  - Review
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-03
+- id: FR-25
+  set: FR
+  title: AVAS and cluster data
+  text: Broadcast motor speed and rotation direction every 10 ms for the AVAS unit and the instrument cluster.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - RG-11
+  - CR-06
+- id: FR-26
+  set: FR
+  title: Charging interlock
+  text: Inhibit propulsion torque while the charger-connected signal is active.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - RG-02
+  - VR-09
+- id: FR-27
+  set: FR
+  title: Precharge support
+  text: Report DC-link voltage every 10 ms so the BMS can confirm precharge before closing its contactor.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-06
+- id: NFR-01
+  set: NFR
+  title: Traction supply
+  text: Operate from a 48 V nominal battery over 39 to 58 V, with the working voltage never above 60 V.
+  verify:
+  - Analysis
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - RG-03
+  - RG-09
+- id: NFR-02
+  set: NFR
+  title: Logic supply
+  text: Run the control electronics from the 12 V auxiliary supply over 9 to 16 V, waking on KL15 or CAN.
+  verify:
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-01
+- id: NFR-03
+  set: NFR
+  title: Sleep current
+  text: Draw 1 mA or less from the 12 V supply in sleep.
+  verify:
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-01
+- id: NFR-04
+  set: NFR
+  title: Temperature range
+  text: Operate from -20 to +60 °C ambient with full performance up to +45 °C; survive storage from -40 to +85 °C.
+  verify:
+  - Analysis
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-09
+  - RG-05
+- id: NFR-05
+  set: NFR
+  title: Ingress protection
+  text: Achieve IP67 for the housing and connectors.
+  verify:
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-09
+  - RG-08
+- id: NFR-06
+  set: NFR
+  title: Vibration and shock
+  text: Withstand the customer's e-3W vibration and shock profile, using ISO 16750-3 as the reference.
+  verify:
+  - Analysis
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-09
+- id: NFR-07
+  set: NFR
+  title: EMC
+  text: Pass the OEM's component EMC specification, which flows down the vehicle's AIS-004 Part 3 (Rev. 1) requirements.
+  verify:
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - RG-04
+  - RG-05
+- id: NFR-08
+  set: NFR
+  title: Lifetime
+  text: Achieve a design life of at least 8 years or 20,000 operating hours under the agreed mission profile.
+  verify:
+  - Analysis
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-10
+- id: NFR-09
+  set: NFR
+  title: Size and mass
+  text: Stay within 2.5 kg and 2.0 litres (targets to agree with the OEM).
+  verify:
+  - Review
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-01
+- id: NFR-10
+  set: NFR
+  title: Coding standard
+  text: Write production C to MISRA C:2012 with documented deviations, and close all static-analysis findings.
+  verify:
+  - Review
+  - SIL
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-12
+- id: NFR-11
+  set: NFR
+  title: Test coverage
+  text: Reach 100% statement and at least 90% branch coverage in unit tests, and MC/DC on safety-related units.
+  verify:
+  - SIL
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-12
+- id: NFR-12
+  set: NFR
+  title: Timing budget
+  text: Run current control at the PWM rate and keep worst-case CPU load at 70% or less.
+  verify:
+  - PIL
+  status: draft
+  version: '0.3'
+  traces:
+  - PT-08
+- id: NFR-13
+  set: NFR
+  title: Memory budget
+  text: Keep flash and RAM use at 75% or less at each release.
+  verify:
+  - PIL
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-03
+  - CR-08
+- id: NFR-14
+  set: NFR
+  title: Identification
+  text: Make hardware and software versions, serial number and calibration ID readable over UDS.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-07
+- id: NFR-15
+  set: NFR
+  title: End-of-line self-test
+  text: Provide an end-of-line self-test routine over UDS that checks supplies, sensors, gate drive and CAN, and reports pass
+    or fail for each item.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-14
+- id: NFR-16
+  set: NFR
+  title: Process
+  text: Develop to an ASPICE capability level 2 aligned process with bidirectional traceability.
+  verify:
+  - Review
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-12
+  - RG-10
+- id: NFR-17
+  set: NFR
+  title: Security
+  text: Require security access for write and reprogramming services, and authenticate firmware images.
+  verify:
+  - HIL-lite
+  - Review
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-08
+  - RG-12
+- id: NFR-18
+  set: NFR
+  title: Design to cost
+  text: Keep a costed bill of materials for every release, preferring parts available from Indian distributors or local makers.
+  verify:
+  - Review
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-14
+- id: NFR-19
+  set: NFR
+  title: Type-approval data
+  text: Deliver a technical data sheet and test reports (peak and 30-minute power, maximum speed, efficiency, EMC) for the
+    OEM's type-approval file.
+  verify:
+  - Review
+  status: draft
+  version: '0.3'
+  traces:
+  - RG-05
+  - RG-06
+  - RG-07
+- id: NFR-20
+  set: NFR
+  title: End-of-line programming
+  text: Program the application and calibration data at end of line over CAN through the bootloader, without a debugger, in
+    60 s or less.
+  verify:
+  - HIL-lite
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-14
+  - CR-08
+- id: NFR-21
+  set: NFR
+  title: Current-sensor calibration
+  text: Measure and store each phase-current sensor's gain at end of line, leaving a gain error of 1% or less; measure offsets
+    at every start-up with the PWM off.
+  verify:
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-14
+  - PT-07
+- id: NFR-22
+  set: NFR
+  title: Position-sensor alignment
+  text: Learn and store the Hall-sensor transition angles relative to the rotor at end of line, to within 3 degrees electrical.
+  verify:
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-14
+  - PT-07
+- id: NFR-23
+  set: NFR
+  title: End-of-line record
+  text: Store the end-of-line result with its station and date in non-volatile memory, readable over UDS.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-14
+  - CR-15
+- id: NFR-24
+  set: NFR
+  title: Test access
+  text: Provide test points for every supply rail, gate-drive signal and sensor output, reachable by a bed-of-nails fixture
+    from one side of the board.
+  verify:
+  - Review
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-14
+- id: SR-01
+  set: SR
+  title: No unintended propulsion
+  text: Avoid unintended propulsion torque that accelerates the vehicle against the driver's intent.
+  verify:
+  - Analysis
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-12
+  - RG-10
+  kind: Safety goal
+  asil: TBD (Phase 17)
+- id: SR-02
+  set: SR
+  title: No destabilising braking
+  text: Avoid unintended braking torque that destabilises the vehicle, such as rear-wheel lock on a wet road.
+  verify:
+  - Analysis
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-12
+  - RG-10
+  kind: Safety goal
+  asil: TBD (Phase 17)
+- id: SR-03
+  set: SR
+  title: No wrong direction
+  text: Avoid propulsion opposite to the selected direction.
+  verify:
+  - Analysis
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - CR-12
+  - RG-02
+  - RG-10
+  kind: Safety goal
+  asil: TBD (Phase 17)
+- id: SR-04
+  set: SR
+  title: No movement while charging
+  text: Avoid vehicle movement while the charging connector is connected.
+  verify:
+  - Analysis
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - RG-02
+  - VR-09
+  - RG-10
+  kind: Safety goal
+  asil: TBD (Phase 17)
+- id: SR-05
+  set: SR
+  title: Torque monitor
+  text: Estimate delivered torque independently of the control path; a deviation above 6 Nm for longer than 50 ms triggers
+    the safe state (to confirm against the FTTI).
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - SR-01
+  - SR-02
+  kind: Safety requirement
+  asil: Inherits
+- id: SR-06
+  set: SR
+  title: Safe state
+  text: Reach zero torque by freewheeling below the uncontrolled-generator speed (about 2,300 rpm at 39 V with the assumed
+    motor) and by active short circuit above it.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - SR-01
+  - SR-02
+  - RG-03
+  kind: Safety requirement
+  asil: Inherits
+- id: SR-07
+  set: SR
+  title: Command and direction checks
+  text: Validate safety-relevant commands (counter, CRC, timeout) and check that measured rotation matches the selected direction.
+  verify:
+  - SIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - SR-01
+  - SR-03
+  kind: Safety requirement
+  asil: Inherits
+- id: SR-08
+  set: SR
+  title: Sensor fault detection
+  text: Detect current and position sensor faults (phase-current sum, Hall sequence, start-up offset) before they can violate
+    SR-01 or SR-02.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - SR-01
+  - SR-02
+  kind: Safety requirement
+  asil: Inherits
+- id: SR-09
+  set: SR
+  title: MCU supervision
+  text: Supervise the MCU with an independent window watchdog and start-up RAM and flash tests; any failure leads to the safe
+    state.
+  verify:
+  - PIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - SR-01
+  - SR-02
+  kind: Safety requirement
+  asil: Inherits
+- id: SR-10
+  set: SR
+  title: 60 V ceiling in faults
+  text: Keep the DC link at or below 60 V in all fault states, using active short circuit if the battery disconnects at speed.
+  verify:
+  - MIL
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - RG-03
+  - SR-02
+  kind: Safety requirement
+  asil: Inherits
+- id: SR-11
+  set: SR
+  title: Independent charging inhibit
+  text: Inhibit torque when the charger-connected signal is set, through a path independent of the torque request.
+  verify:
+  - HIL-lite
+  status: draft
+  version: '0.3'
+  traces:
+  - SR-04
+  kind: Safety requirement
+  asil: Inherits
+- id: SR-12
+  set: SR
+  title: Safe state on loss of 12 V
+  text: Keep the gate drive, safety logic and MCU powered from the DC link when the 12 V supply is lost, so the safe state
+    of SR-06 can still be applied.
+  verify:
+  - HIL-lite
+  - Bench
+  status: draft
+  version: '0.3'
+  traces:
+  - SR-06
+  - SR-10
+  kind: Safety requirement
+  asil: Inherits

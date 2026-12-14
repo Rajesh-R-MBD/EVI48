@@ -1,0 +1,14 @@
+| ID | Type | Requirement | Traces to | ASIL | Verify |
+|---|---|---|---|---|---|
+| SR-01 | Safety goal | **No unintended propulsion:** Avoid unintended propulsion torque that accelerates the vehicle against the driver's intent. | CR-12, RG-10 | TBD (Phase 17) | Analysis, HIL-lite |
+| SR-02 | Safety goal | **No destabilising braking:** Avoid unintended braking torque that destabilises the vehicle, such as rear-wheel lock on a wet road. | CR-12, RG-10 | TBD (Phase 17) | Analysis, HIL-lite |
+| SR-03 | Safety goal | **No wrong direction:** Avoid propulsion opposite to the selected direction. | CR-12, RG-02, RG-10 | TBD (Phase 17) | Analysis, HIL-lite |
+| SR-04 | Safety goal | **No movement while charging:** Avoid vehicle movement while the charging connector is connected. | RG-02, VR-09, RG-10 | TBD (Phase 17) | Analysis, HIL-lite |
+| SR-05 | Safety requirement | **Torque monitor:** Estimate delivered torque independently of the control path; a deviation above 6 Nm for longer than 50 ms triggers the safe state (to confirm against the FTTI). | SR-01, SR-02 | Inherits | MIL, HIL-lite |
+| SR-06 | Safety requirement | **Safe state:** Reach zero torque by freewheeling below the uncontrolled-generator speed (about 2,300 rpm at 39 V with the assumed motor) and by active short circuit above it. | SR-01, SR-02, RG-03 | Inherits | MIL, HIL-lite |
+| SR-07 | Safety requirement | **Command and direction checks:** Validate safety-relevant commands (counter, CRC, timeout) and check that measured rotation matches the selected direction. | SR-01, SR-03 | Inherits | SIL, HIL-lite |
+| SR-08 | Safety requirement | **Sensor fault detection:** Detect current and position sensor faults (phase-current sum, Hall sequence, start-up offset) before they can violate SR-01 or SR-02. | SR-01, SR-02 | Inherits | MIL, HIL-lite |
+| SR-09 | Safety requirement | **MCU supervision:** Supervise the MCU with an independent window watchdog and start-up RAM and flash tests; any failure leads to the safe state. | SR-01, SR-02 | Inherits | PIL, HIL-lite |
+| SR-10 | Safety requirement | **60 V ceiling in faults:** Keep the DC link at or below 60 V in all fault states, using active short circuit if the battery disconnects at speed. | RG-03, SR-02 | Inherits | MIL, HIL-lite |
+| SR-11 | Safety requirement | **Independent charging inhibit:** Inhibit torque when the charger-connected signal is set, through a path independent of the torque request. | SR-04 | Inherits | HIL-lite |
+| SR-12 | Safety requirement | **Safe state on loss of 12 V:** Keep the gate drive, safety logic and MCU powered from the DC link when the 12 V supply is lost, so the safe state of SR-06 can still be applied. | SR-06, SR-10 | Inherits | HIL-lite, Bench |

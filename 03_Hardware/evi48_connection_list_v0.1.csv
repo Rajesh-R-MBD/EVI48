@@ -1,0 +1,35 @@
+net,group,from,to,type,level,lines,mcu_peripheral,filter_or_protection,requirements
+PWM_UH PWM_UL PWM_VH PWM_VL PWM_WH PWM_WL,PWM,MCU,safety logic then power-board connector,digital,3.3 V,6,ePWM1A/B ePWM2A/B ePWM3A/B with trip zones,series resistor at the source,PT-10 SR-06
+GD_EN,PWM,safety logic,gate-driver enable (B-sample DRVOFF inverted; A-sample gates the PWM),digital,3.3 V,1,none,pull-down so the default is off,SR-09 SR-11
+ASC_CMD,Safety,safety logic,gate-driver ASC input (B-sample) or low-side forcing (A-sample),digital active-low,3.3 V,1,none,active-low so a dead logic board asks for ASC,SR-06 SR-10 SR-12
+ASC_REQ,Safety,MCU,safety logic,digital,3.3 V,1,GPIO output,pull-down,SR-06
+MCU_EN,Safety,MCU,safety logic,digital,3.3 V,1,GPIO output,pull-down,SR-05 SR-09
+OV_TRIP,Safety,external overvoltage comparator,overvoltage latch and MCU status input,digital,3.3 V,1,GPIO input,none,SR-10
+OV_CLR,Safety,MCU,overvoltage latch clear,digital,3.3 V,1,GPIO output,pull-up (no clear by default),SR-10
+PERMIT_IN,Safety,signal connector,safety logic and MCU readback,digital,12 V in / 3.3 V after divider,1,GPIO input,divider + RC + ESD diode,FR-26 SR-11
+PERMIT_CLR,Safety,MCU,permit latch clear,digital,3.3 V,1,GPIO output,pull-up (no clear by default),SR-11
+WD_ENDRV,Safety,supply chip enable output,safety logic,digital,3.3 V,1,none,pull-down,SR-09
+WD_TRIG,Supply,MCU,supply chip watchdog input,digital,3.3 V,1,GPIO output,none,SR-09
+NRES,Supply,supply chip,MCU reset input,digital,3.3 V,1,XRSn,none,SR-09
+SPI_GD (SCLK SDI SDO nSCS),Gate driver,MCU,gate driver (B-sample),digital,3.3 V,4,SPI-A,series resistors,FR-14
+nFAULT_GD,Gate driver,gate driver,MCU input and PWM trip,digital open-drain,3.3 V,1,GPIO via input X-BAR to ePWM trip,pull-up,FR-14
+SPI_PMIC (SCLK SDI SDO nCS),Supply,MCU,supply chip,digital,3.3 V,4,SPI-B,none,SR-09
+I_U I_V I_W,Sensing,power board,MCU ADC and on-chip comparator,analog,0-3.3 V zero at mid-scale,3,one channel on each of ADC-A/B/C (sampled together) + CMPSS1-3 windows,1 nF + clamp,PT-07 SR-08 FR-14
+VDC_ADC,Sensing,DC-link divider 1 (220k/10k),MCU ADC,analog,0-3.3 V (75.9 V full scale),1,ADC channel,10 nF + clamp,FR-13 FR-27
+VDC_CMP,Sensing,DC-link divider 2 (220k/10k),external comparator and MCU ADC cross-check,analog,0-3.3 V (75.9 V full scale),1,ADC channel,100 pF + clamp,SR-10
+T_PS,Sensing,power-stage NTC 10k B3435,MCU ADC,analog,0-3.3 V,1-2,ADC channel,2.2 kOhm pull-up,FR-12
+T_MOT,Sensing,motor connector NTC,MCU ADC,analog,0-3.3 V,1,ADC channel,2.2 kOhm pull-up + ESD diode,FR-12
+HALL_A HALL_B HALL_C,Position,motor connector,MCU eCAP,digital open-collector,3.3 V pull-up,3,eCAP1-3 via input X-BAR,ESD diode + 1 kOhm + 1 nF,FR-15 SR-08
+HALL_5V,Position,supply chip sensor rail,motor connector,power,5 V,1,none,current-limited rail,FR-15
+CAN_TXD CAN_RXD,CAN,MCU,TCAN1043A-Q1,digital,3.3 V via VIO,2,MCAN-A,none,FR-18
+CAN_EN CAN_nSTB,CAN,MCU,TCAN1043A-Q1,digital,3.3 V,2,GPIO outputs,none,FR-18 NFR-03
+CAN_nFAULT,CAN,TCAN1043A-Q1,MCU,digital,3.3 V,1,GPIO input,pull-up,FR-18
+CAN_INH,CAN,TCAN1043A-Q1,supply chip wake input,digital,12 V domain,1,none,per datasheet,NFR-02 NFR-03
+CANH CANL,CAN,TCAN1043A-Q1,signal connector,differential,CAN,2,none,ESD2CAN24-Q1 + split termination pads + optional choke,FR-18 NFR-07
+KL15,Wake,signal connector,TCAN1043A-Q1 WAKE and MCU readback,digital,12 V in / 3.3 V after divider,1,GPIO input,series resistor + ESD diode,NFR-02 PT-13
+V12_IN GND,Power,signal connector,ideal-diode controller and TVS,power,9-16 V,2,none,reverse polarity + TVS,NFR-02
+VDC_BACKUP,Power,DC link on the power board,LM5164-Q1 backup buck,power,39-58 V (103 V fault),1,none,TVS + input filter,SR-12
+V12_OR,Power,ideal-diode OR of 12 V and backup,supply chip; safety-logic regulator; B-sample gate drive,power,12 V,1,none,current limit per branch,SR-12
+V3V3_SL,Power,safety-logic regulator,comparator; latches; gates,power,3.3 V,1,none,none,SR-12
+JTAG,Debug,MCU,debug header,digital,3.3 V,5,JTAG,ESD on header,FR-23 NFR-24
+TP_*,Test,rails; gate signals; sensor outputs,test pads,mixed,mixed,many,none,one side of the board,NFR-24
