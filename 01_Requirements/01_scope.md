@@ -1,7 +1,6 @@
 # Scope document
-> Draft. Rewrite every sentence in your own words, then delete this line.
 
-EVI-48 is a 48 V, 8 kW-peak PMSM traction inverter controller for an L5 electric three-wheeler. Level 1 takes it from requirements to a controller model validated in MIL by 28 February 2027.
+EVI-48 is a 48 V, 8 kW-peak PMSM traction inverter controller for an L5 electric three-wheeler. Level 1 takes it from requirements to a controller model validated in MIL.
 
 | Item | Value |
 |---|---|
